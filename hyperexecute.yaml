@@ -1,0 +1,26 @@
+version: "0.1"
+runson: linux
+autosplit: true
+concurrency: 1
+
+runtime:
+  - language: node
+    version: "20"
+
+pre:
+  - node --version
+  - npm ci
+  - npx playwright install chromium
+
+testDiscovery:
+  type: raw
+  mode: remote
+  command: find tests -type f -name '*.spec.ts'
+
+testRunnerCommand: npx playwright test $test --project=chromium
+
+uploadArtifacts:
+  - name: playwright-results
+    path:
+      - playwright-report/**
+      - test-results/**

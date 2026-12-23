@@ -1,0 +1,21 @@
+{
+  "name": "playwright-101",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright tests for the TestMu AI Selenium Playground.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:automation": "playwright test --config=playwright.automation.config.ts --project=chromium --workers=1",
+    "test:report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.51.1",
+    "@types/node": "22.13.10",
+    "typescript": "5.8.2"
+  }
+}
